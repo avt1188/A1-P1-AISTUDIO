@@ -1,0 +1,466 @@
+/**
+ * A1 Services — Global Stylesheet & Design System Tokens
+ *
+ * Implements a premium commercial fleet & industrial design system:
+ * - 60-30-10 Color Discipline: Charcoal canvas (60%), dark graphite surfaces (30%), A1 fleet red (10%)
+ * - Intentional Typography: Industrial condensed display pairing with crisp Inter body and JetBrains Mono specs
+ * - 8px Spacing Grid System: 8, 16, 24, 32, 48, 64, 80, 96, 120px
+ * - Zero AI Slop: No oversized 24px pills, no purple gradients, no fuzzy glassmorphism
+ * - Automotive Commercial Art Direction: Clean white truck paint, olive-green trailer, sharp technical hairlines
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Barlow Condensed', 'Bebas Neue', 'Anton', 'Oswald', ui-sans-serif, sans-serif;
+  --font-headline: 'Bebas Neue', 'Barlow Condensed', 'Anton', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Industrial Commercial Palette Tokens */
+  --color-carbon: #070809;
+  --color-charcoal: #0B0D0F;
+  --color-graphite: #121519;
+  --color-surface: #181C22;
+  --color-surface-elevated: #20262E;
+  --color-steel: #2A313C;
+  --color-steel-light: #3D4654;
+  --color-offwhite: #F4F4F2;
+  --color-muted-gray: #9DA3AF;
+  --color-a1red: #C81012;
+  --color-a1red-bright: #E5181B;
+  --color-crimson: #8F0B0D;
+
+  /* Semantic Theme Aliases */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Precise Industrial Corner Radius (4px max for engineered feel) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* 03 — GLOBAL DESIGN TOKENS */
+  --bg-primary: #070809;
+  --bg-secondary: #0F1216;
+  --surface: #161A20;
+  --surface-elevated: #1E232B;
+  --surface-border: #262D38;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #F4F4F2;
+  --text-secondary: #9DA3AF;
+  --text-dim: #606875;
+
+  --accent-red: #C81012;
+  --accent-red-hover: #E5181B;
+  --metal-steel: #323A46;
+
+  /* Semantic Mapping */
+  --background: #070809;
+  --foreground: #F4F4F2;
+  --card: #14181E;
+  --card-foreground: #F4F4F2;
+  --popover: #14181E;
+  --popover-foreground: #F4F4F2;
+
+  --primary: #C81012;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #121519;
+  --secondary-foreground: #F4F4F2;
+
+  --muted: #181C22;
+  --muted-foreground: #9DA3AF;
+
+  --accent: #C81012;
+  --accent-foreground: #FFFFFF;
+
+  --destructive: #8F0B0D;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #262D38;
+  --input: #262D38;
+  --ring: #C81012;
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Sharp technical focus ring */
+  *:focus-visible {
+    outline: 2px solid #C81012;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   01 — TYPOGRAPHY SYSTEM TOKENS
+   ========================================================================== */
+/* ==========================================================================
+   01 — OPTICAL TYPOGRAPHY SYSTEM TOKENS
+   ========================================================================== */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-condensed {
+  font-family: var(--font-display);
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-mono-spec {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   OPTICAL TYPOGRAPHY ROLES & CALIBRATIONS
+   - DISPLAY: Ultra-tight tracking, intentional breaks, high impact
+   - SECTION TITLE: Tight condensed tracking, 2-line balance, no orphans
+   - SUBTITLE: Measured 45-60ch width, comfortable leading, refined contrast
+   - BODY: High-legibility Inter, 55-68ch measure, generous line height
+   - LABEL: Open uppercase technical tracking (0.20em-0.25em)
+   - TECHNICAL DATA: Tabular numerals with high contrast & crisp alignment
+   - BUTTON: Single-line condensed uppercase, controlled tracking (0.14em)
+   - CAPTION: Understated supporting text, quiet metadata
+   ========================================================================== */
+
+/* 1. DISPLAY */
+.type-display-xl {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.82;
+  text-wrap: balance;
+}
+
+.type-display-l {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+/* 2. SECTION TITLE */
+.type-section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.type-section-title-sm {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+/* 3. SUBTITLE */
+.type-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: #C5CAD4;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+/* 4. BODY */
+.type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+  color: #9DA3AF;
+  max-width: 65ch;
+}
+
+.type-body-sm {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  color: #8A93A2;
+  max-width: 60ch;
+}
+
+/* 5. LABEL */
+.type-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+.type-label-mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.20em;
+  line-height: 1;
+}
+
+.type-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  color: var(--accent-red);
+  line-height: 1;
+}
+
+/* 6. TECHNICAL DATA */
+.type-technical-data {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.type-tech-spec {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+/* 7. BUTTON */
+.type-button {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 8. CAPTION */
+.type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: #7A8494;
+}
+
+/* ==========================================================================
+   08 — MICRO-DETAILS & INDUSTRIAL ACCENTS
+   ========================================================================== */
+.tech-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: #A0A5B0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1;
+}
+
+/* Hairline indicators */
+.red-hairline-top {
+  position: relative;
+}
+.red-hairline-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #C81012;
+}
+
+.red-hairline-left {
+  position: relative;
+}
+.red-hairline-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background-color: #C81012;
+}
+
+/* Industrial Grid & Panel Geometry */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(42, 49, 60, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 49, 60, 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.tech-panel {
+  background-color: #14181E;
+  border: 1px solid #262D38;
+  border-radius: 2px;
+  position: relative;
+}
+
+/* Corner bracket accents */
+.corner-bracket {
+  position: relative;
+}
+.corner-bracket::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #C81012;
+  border-left: 2px solid #C81012;
+  pointer-events: none;
+}
+.corner-bracket::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #C81012;
+  border-right: 2px solid #C81012;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   07 — CINEMATIC IMAGE ART DIRECTION
+   ========================================================================== */
+.cinematic-img {
+  filter: contrast(1.08) brightness(0.96) saturate(0.95);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+.cinematic-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 8, 9, 0.2) 0%,
+    rgba(7, 8, 9, 0.72) 65%,
+    rgba(7, 8, 9, 0.96) 100%
+  );
+}
+
+/* ==========================================================================
+   DISTRESSED HEAVY INDUSTRIAL HEADLINE (Approved Core Visual Direction)
+   ========================================================================== */
+.headline-distressed-white {
+  font-family: var(--font-headline, 'Bebas Neue', 'Barlow Condensed', 'Anton', sans-serif);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  background-color: #F6F6F2;
+  background-image:
+    radial-gradient(ellipse at 35% 25%, #FFFFFF 0%, #EDEDE8 55%, #D6D6D0 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 350 350' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='distress'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='4' seed='8' result='noise'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6' in='noise' result='thresh'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23ffffff'/%3E%3Crect width='100%25' height='100%25' filter='url(%23distress)' fill='%23141414' opacity='0.36'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 260px 260px;
+  background-blend-mode: multiply;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.headline-distressed-red {
+  font-family: var(--font-headline, 'Bebas Neue', 'Barlow Condensed', 'Anton', sans-serif);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  background-color: #C81012;
+  background-image:
+    radial-gradient(ellipse at 45% 20%, #F0181B 0%, #C81012 55%, #920A0C 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 350 350' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='distress'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='4' seed='8' result='noise'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6' in='noise' result='thresh'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23c81012'/%3E%3Crect width='100%25' height='100%25' filter='url(%23distress)' fill='%23220002' opacity='0.42'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 260px 260px;
+  background-blend-mode: multiply;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}

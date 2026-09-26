@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix A1 Services",
+  "description": "You Call, We Haul — Fast, reliable junk removal, dumpster rental, hauling, and skid steer services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

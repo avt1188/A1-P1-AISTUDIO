@@ -101,123 +101,156 @@ export function EditorialServices() {
           </div>
         </div>
 
-        {/* 4 COMMERCIAL SERVICE PANELS */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 xl:gap-6">
-          {services.map((service, index) => {
-            const serviceNumber = service.number || `0${index + 1}`;
-            const meta = serviceSpecs[service.slug] || {
-              specs: 'COMMERCIAL GRADE • ON-DEMAND DISPATCH',
-              icon: Truck,
-            };
-
-            return (
-              <Link
-                key={service.slug}
-                id={`editorial-service-panel-${service.slug}`}
-                href={`/services#${service.slug}`}
-                className="group relative flex flex-col justify-between overflow-hidden border border-[#242C37] bg-[#10141A] min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] p-6 sm:p-7 transition-all duration-300 hover:border-[#3D4756] rounded-[2px]"
-              >
-                {/* 1. Photographic Asset with Measured Scrim */}
-                <div className="absolute inset-0 z-0 h-full w-full overflow-hidden bg-[#0A0D11]">
-                  <img
-                    src={service.image}
-                    alt={`${service.title} - A1 Services`}
-                    className={cn(
-                      'h-full w-full object-cover cinematic-img',
-                      shouldReduceMotion
-                        ? 'scale-100'
-                        : 'transition-transform duration-700 ease-out group-hover:scale-[1.03]',
-                    )}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-
-                {/* 2. Measured Dark Overlays for WCAG AA Contrast */}
-                <div
-                  className="absolute inset-0 z-1 pointer-events-none bg-[#07090C]/75 transition-colors duration-400 group-hover:bg-[#07090C]/60"
-                  aria-hidden="true"
+        {/* ASYMMETRIC EDITORIAL SERVICE COMPOSITION: Master Feature + Editorial Ledger */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* 1. MASTER FLAGSHIP ANCHOR: Dumpster Rental & Heavy Hauling (7 Cols) */}
+          {services[0] && (
+            <div className="lg:col-span-7 flex flex-col justify-between border border-[#262E3B] bg-[#0E1217] rounded-[2px] overflow-hidden group">
+              {/* Photographic Hero Asset */}
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-[#0A0D11]">
+                <img
+                  src={services[0].image}
+                  alt={`${services[0].title} - A1 Services Commercial Fleet`}
+                  className={cn(
+                    'h-full w-full object-cover cinematic-img',
+                    shouldReduceMotion
+                      ? 'scale-100'
+                      : 'transition-transform duration-700 ease-out group-hover:scale-[1.03]',
+                  )}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
                 />
                 <div
-                  className="absolute inset-0 z-1 pointer-events-none bg-gradient-to-t from-[#07090C] via-[#07090C]/85 via-50% to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0E1217] via-[#0E1217]/40 to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
-                <div
-                  className="absolute top-0 inset-x-0 h-28 z-1 pointer-events-none bg-gradient-to-b from-[#07090C]/90 via-[#07090C]/40 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Precision Red Accent Line on Hover */}
-                <div
-                  className="absolute top-0 inset-x-0 h-[2px] z-10 bg-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-
-                {/* 3. Panel Header: Number & Clean Unboxed Tag (No Pills) */}
-                <div className="relative z-10 flex items-start justify-between">
-                  <span className="font-mono-spec text-2xl font-bold tracking-tight text-[#8A93A2] tabular-nums transition-colors duration-300 group-hover:text-primary">
-                    {serviceNumber}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-xs font-mono">
+                  <span className="text-primary font-bold tracking-[0.20em] uppercase">
+                    FLAGSHIP FLEET SERVICE • {services[0].number || '01'}
                   </span>
-
-                  <span className="font-mono text-[0.68rem] font-bold tracking-[0.18em] text-[#A8B0BE] uppercase">
-                    {service.tag || 'EQUIPMENT'}
+                  <span className="text-[#8A93A2] tracking-[0.14em] uppercase tabular-nums">
+                    14,000 LBS GVWR
                   </span>
                 </div>
+              </div>
 
-                {/* 4. Panel Footer: Animated Red Accent, Title, Specs, Action */}
-                <div className="relative z-10 pt-16">
-                  {/* Subtle red accent tick */}
-                  <div
-                    className={cn(
-                      'h-[2px] bg-primary transition-all duration-300 ease-out',
-                      shouldReduceMotion
-                        ? 'w-10'
-                        : 'w-8 group-hover:w-16 group-hover:bg-[#E5181B] group-hover:shadow-[0_0_10px_rgba(200,16,18,0.7)]',
-                    )}
-                    aria-hidden="true"
-                  />
-
-                  {/* Title */}
-                  <h3
-                    className={cn(
-                      'mt-4 font-display text-2xl sm:text-[1.75rem] font-black uppercase tracking-[-0.01em] text-[#F4F4F2] leading-[1.05] [text-wrap:balance]',
-                      shouldReduceMotion
-                        ? ''
-                        : 'transition-transform duration-200 ease-out group-hover:translate-x-1',
-                    )}
-                  >
-                    {service.title}
+              {/* Master Content Body */}
+              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.015em] text-[#F4F4F2] leading-[0.98] [text-wrap:balance]">
+                    {services[0].title}
                   </h3>
 
-                  {/* Technical Spec Tagline */}
-                  <p className="mt-2 font-mono text-[0.68rem] text-primary tracking-[0.12em] uppercase font-semibold leading-normal">
-                    {meta.specs}
+                  <p className="mt-2 font-mono text-xs text-primary font-semibold tracking-[0.14em] uppercase">
+                    {serviceSpecs[services[0].slug]?.specs || '14,000 LB GVWR • DUAL 7K AXLES • DRIVEWAY-SAFE'}
                   </p>
 
-                  {/* Short Description */}
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#9DA3AF] transition-colors duration-200 group-hover:text-[#D4D8E2]">
-                    {service.short}
+                  <p className="mt-4 font-sans text-sm sm:text-base leading-relaxed text-[#9DA3AF] max-w-xl">
+                    {services[0].short}
                   </p>
 
-                  {/* Action Link Footer */}
-                  <div className="mt-6 pt-3.5 border-t border-white/10 flex items-center justify-between">
-                    <span className="font-display text-xs font-bold tracking-[0.14em] uppercase text-[#D0D4DC] group-hover:text-white transition-colors">
-                      VIEW SPECIFICATIONS
-                    </span>
-
-                    <div className="flex size-7 items-center justify-center border border-[#303846] bg-[#12161D] transition-all duration-200 group-hover:border-primary group-hover:bg-primary rounded-[2px]">
-                      <ArrowRight
-                        className={cn(
-                          'h-3.5 w-3.5 text-primary transition-all duration-200 group-hover:text-white',
-                          shouldReduceMotion ? '' : 'group-hover:translate-x-0.5',
-                        )}
-                      />
+                  {/* Operational Capabilities Checklist */}
+                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 border-y border-[#1E2530] py-4 text-xs text-[#C5CAD4] font-sans">
+                    <div className="flex items-center gap-2">
+                      <span className="size-1.5 bg-primary rounded-none" />
+                      <span>Driveway Protection Timber Runners Pre-Laid</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="size-1.5 bg-primary rounded-none" />
+                      <span>Commercial Electric Scissor Lift Hoist</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="size-1.5 bg-primary rounded-none" />
+                      <span>14-Yard Capacity (Equivalent to 6-8 Truck Beds)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="size-1.5 bg-primary rounded-none" />
+                      <span>Direct Dispatch across Pinellas County</span>
                     </div>
                   </div>
                 </div>
-              </Link>
-            );
-          })}
+
+                {/* Direct Action Link */}
+                <div className="mt-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <Link
+                    id={`editorial-service-panel-${services[0].slug}`}
+                    href={`/services#${services[0].slug}`}
+                    className="group/link inline-flex items-center gap-2.5 font-display text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-white hover:text-primary transition-colors"
+                  >
+                    <span>VIEW TRAILER SPECIFICATIONS &amp; RENTAL TERMS</span>
+                    <ArrowRight className="h-4 w-4 text-primary transition-transform duration-200 group-hover/link:translate-x-1.5" />
+                  </Link>
+
+                  <span className="font-mono text-xs text-[#707B8C] tracking-[0.10em] uppercase">
+                    SAME-DAY AVAILABLE
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 2. SPECIALIZED OPERATIONS ROSTER: Services 02, 03, 04 (5 Cols Asymmetric Stack) */}
+          <div className="lg:col-span-5 flex flex-col justify-between divide-y divide-[#202732] border border-[#202732] bg-[#0A0D11] rounded-[2px] p-2 sm:p-4">
+            {services.slice(1).map((service, idx) => {
+              const serviceNumber = service.number || `0${idx + 2}`;
+              const meta = serviceSpecs[service.slug] || {
+                specs: 'COMMERCIAL GRADE • ON-DEMAND DISPATCH',
+                icon: Truck,
+              };
+
+              return (
+                <Link
+                  key={service.slug}
+                  id={`editorial-service-panel-${service.slug}`}
+                  href={`/services#${service.slug}`}
+                  className="group relative flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 p-4 sm:p-5 transition-colors duration-200 hover:bg-[#12161E] rounded-[2px]"
+                >
+                  {/* Thumbnail Photographic Asset */}
+                  <div className="relative aspect-[4/3] w-28 sm:w-32 shrink-0 overflow-hidden border border-[#262E3B] bg-[#060709] rounded-[2px]">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className={cn(
+                        'h-full w-full object-cover cinematic-img',
+                        shouldReduceMotion
+                          ? ''
+                          : 'transition-transform duration-500 ease-out group-hover:scale-105',
+                      )}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute top-1.5 left-1.5 font-mono text-[0.65rem] font-bold text-white bg-black/80 px-1.5 py-0.5 tabular-nums">
+                      {serviceNumber}
+                    </div>
+                  </div>
+
+                  {/* Prose & Spec */}
+                  <div className="flex-1 min-w-0">
+                    <span className="font-mono text-[0.65rem] font-bold tracking-[0.18em] text-primary uppercase">
+                      {service.tag || 'EQUIPMENT'}
+                    </span>
+
+                    <h4 className="mt-1 font-display text-lg sm:text-xl font-bold uppercase tracking-[-0.01em] text-[#F4F4F2] leading-snug group-hover:text-white transition-colors [text-wrap:balance]">
+                      {service.title}
+                    </h4>
+
+                    <p className="mt-1 font-mono text-[0.65rem] text-[#8A93A2] tracking-[0.08em] uppercase">
+                      {meta.specs}
+                    </p>
+
+                    <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#9DA3AF] line-clamp-2">
+                      {service.short}
+                    </p>
+                  </div>
+
+                  {/* Arrow Indicator */}
+                  <div className="hidden sm:flex size-8 shrink-0 items-center justify-center border border-[#262E3B] bg-[#0E1217] transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-white rounded-[2px]">
+                    <ArrowRight className="h-3.5 w-3.5 text-primary group-hover:text-white transition-colors" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

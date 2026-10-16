@@ -108,28 +108,26 @@ export function AboutPage() {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((v) => {
-            const Icon = v.icon;
-            return (
-              <div
-                key={v.title}
-                className="border border-[#242C37] bg-[#10141A] p-6 rounded-[2px] flex flex-col justify-between"
-              >
-                <div>
-                  <span className="flex size-10 items-center justify-center border border-[#2A3340] bg-[#12161D] text-primary rounded-[2px]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="font-display mt-4 text-lg font-bold uppercase tracking-[0.02em] text-white">
-                    {v.title}
-                  </h3>
-                  <p className="font-sans mt-2 text-xs sm:text-[13px] leading-relaxed text-[#9DA3AF]">
-                    {v.body}
-                  </p>
-                </div>
+        {/* Architectural Operational Code Ledger (Fewer Containers, Simple Dividers, Strong Typography) */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#202732] border-b border-[#202732] pb-12">
+          {values.map((v, i) => (
+            <div
+              key={v.title}
+              className="py-6 sm:py-0 sm:px-6 lg:px-8 first:pl-0 last:pr-0 flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-2xl font-bold tracking-tight text-primary tabular-nums">
+                  0{i + 1}.
+                </span>
+                <h3 className="font-display mt-3 text-xl font-bold uppercase tracking-[0.02em] text-white">
+                  {v.title}
+                </h3>
+                <p className="font-sans mt-3 text-xs sm:text-[13px] leading-relaxed text-[#9DA3AF]">
+                  {v.body}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 

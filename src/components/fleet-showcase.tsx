@@ -117,41 +117,41 @@ export function FleetShowcase() {
           </div>
         </div>
 
-        {/* 2 Marquee Vehicle Units */}
-        <div className="mt-12 grid gap-10 lg:gap-12">
-          {fleetUnits.map((unit) => (
+        {/* ASYMMETRIC MACHINERY DOSSIER: Alternating Editorial Composition */}
+        <div className="mt-12 sm:mt-16 space-y-12 lg:space-y-16">
+          {fleetUnits.map((unit, index) => (
             <div
               key={unit.id}
-              className="relative grid items-center gap-8 border border-[#242C37] bg-[#12161D] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 rounded-[2px]"
+              className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-12 border-t border-[#202732] pt-12 first:border-0 first:pt-0"
             >
-              {/* Precision Top Red Accent */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
-
-              {/* Vehicle Photography */}
-              <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#2A3340] bg-[#07090C] rounded-[2px]">
+              {/* Vehicle Photography (Alternating 7-col vs 7-col) */}
+              <div className={cn('lg:col-span-7', index % 2 === 1 ? 'lg:order-2' : '')}>
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#2A3340] bg-[#07090C] rounded-[2px] group">
                   <img
                     src={unit.image}
                     alt={unit.name}
-                    className="h-full w-full object-cover cinematic-img"
+                    className="h-full w-full object-cover cinematic-img transition-transform duration-700 group-hover:scale-[1.02]"
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-[#8A93A2] bg-black/80 px-3 py-1.5 backdrop-blur-sm">
+                    <span className="text-primary font-bold uppercase tracking-wider">{unit.tag}</span>
+                    <span className="tracking-widest uppercase">{unit.id.toUpperCase()}</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Specs & Capabilities */}
-              <div className="lg:col-span-6 flex flex-col justify-between">
+              {/* Specs & Capabilities (5 cols) */}
+              <div className={cn('lg:col-span-5 flex flex-col justify-between', index % 2 === 1 ? 'lg:order-1' : '')}>
                 <div>
-                  {/* Clean Editorial Kicker (No floating pill overlay) */}
                   <span className="font-mono text-xs tracking-[0.18em] text-primary font-bold uppercase">
-                    {unit.tag}
+                    UNIT 0{index + 1} • {unit.tag}
                   </span>
 
-                  <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-black uppercase tracking-[-0.01em] text-[#F4F4F2] leading-[1.05] [text-wrap:balance]">
+                  <h3 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-[-0.01em] text-[#F4F4F2] leading-[1.02] [text-wrap:balance]">
                     {unit.name}
                   </h3>
-                  <p className="mt-1 font-mono text-xs text-[#A8B0BE] font-semibold tracking-[0.08em] uppercase leading-normal">
+                  <p className="mt-1.5 font-mono text-xs text-[#A8B0BE] font-semibold tracking-[0.08em] uppercase leading-normal">
                     {unit.subtitle}
                   </p>
 
@@ -180,7 +180,7 @@ export function FleetShowcase() {
                   </ul>
                 </div>
 
-                {/* Direct Action: Single Clear Primary Action + Quiet Call Affordance */}
+                {/* Direct Action */}
                 <div className="mt-6 pt-4 border-t border-[#202732] flex flex-wrap items-center gap-4">
                   <Link
                     href="/contact"

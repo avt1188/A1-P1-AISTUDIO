@@ -140,18 +140,15 @@ export function EquipmentPage() {
       />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:gap-16">
-          {equipmentUnits.map((item) => (
+        <div className="space-y-16 lg:space-y-20">
+          {equipmentUnits.map((item, idx) => (
             <article
               key={item.id}
               id={item.id}
-              className="relative grid items-center gap-8 border border-[#242C37] bg-[#10141A] p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 rounded-[2px]"
+              className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-12 lg:gap-14 border-t border-[#202732] pt-14 first:border-0 first:pt-0"
             >
-              {/* Top Red Hairline Indicator */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
-
-              {/* Machine Image */}
-              <div className="lg:col-span-6">
+              {/* Machine Image (Asymmetric Alternating Rhythm) */}
+              <div className={cn('lg:col-span-6', idx % 2 === 1 ? 'lg:order-2' : '')}>
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#2A3340] bg-[#07090C] rounded-[2px]">
                   <img
                     src={item.image}
@@ -160,29 +157,30 @@ export function EquipmentPage() {
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute top-3 left-3 bg-[#07090C]/90 border border-[#2B3442] px-3 py-1 font-mono-spec text-[0.68rem] tracking-wider text-primary font-bold uppercase rounded-[2px]">
-                    {item.category}
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-[#8A93A2] bg-black/80 px-3 py-1.5 backdrop-blur-sm">
+                    <span className="text-primary font-bold uppercase tracking-wider">{item.category}</span>
+                    <span className="tracking-widest uppercase">{item.unitCode}</span>
                   </div>
                 </div>
               </div>
 
               {/* Specifications & Data */}
-              <div className="lg:col-span-6">
+              <div className={cn('lg:col-span-6', idx % 2 === 1 ? 'lg:order-1' : '')}>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[0.68rem] tracking-[0.20em] uppercase text-primary font-bold tabular-nums">
+                  <span className="font-mono text-xs tracking-[0.20em] uppercase text-primary font-bold tabular-nums">
                     {item.unitCode}
                   </span>
                   <span className="text-[#3E4756]">•</span>
                   <span className="font-display text-xs tracking-[0.14em] uppercase text-[#8A93A2]">
-                    VERIFIED COMMERCIAL SPECIFICATION
+                    COMMERCIAL ASSET
                   </span>
                 </div>
 
-                <h2 className="font-display mt-2 text-2xl sm:text-3xl font-black uppercase tracking-[-0.01em] text-[#F4F4F2] leading-tight [text-wrap:balance]">
+                <h2 className="font-display mt-2 text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-[-0.01em] text-[#F4F4F2] leading-tight [text-wrap:balance]">
                   {item.name}
                 </h2>
 
-                <p className="mt-3 font-sans text-sm leading-relaxed text-[#9DA3AF]">
+                <p className="mt-3 font-sans text-sm sm:text-base leading-relaxed text-[#9DA3AF]">
                   {item.description}
                 </p>
 

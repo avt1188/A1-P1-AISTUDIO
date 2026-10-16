@@ -144,8 +144,9 @@ export function ServicesPage() {
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute top-3 left-3 bg-[#07090C]/90 border border-[#262D38] px-3 py-1 font-mono-spec text-[0.68rem] tracking-wider text-primary font-bold uppercase rounded-[2px]">
-                      {service.tag || 'COMMERCIAL SPEC'}
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-[#8A93A2] bg-black/80 px-3 py-1.5 backdrop-blur-sm">
+                      <span className="text-primary font-bold uppercase tracking-wider">{service.tag || 'COMMERCIAL SPEC'}</span>
+                      <span className="tracking-widest uppercase">DISPATCH READY</span>
                     </div>
                   </div>
                 </div>

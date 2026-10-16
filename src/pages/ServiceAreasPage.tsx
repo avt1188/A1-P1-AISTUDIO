@@ -9,6 +9,7 @@
 
 import { MapPin, Phone, Shield, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PageHero } from '@/src/components/page-hero';
+import { ServiceAreaMap } from '@/src/components/service-area-map';
 import { CtaBand } from '@/src/components/cta-band';
 import { buttonVariants } from '@/src/components/ui/button';
 import { Link } from '@/src/lib/router';
@@ -100,75 +101,112 @@ export function ServiceAreasPage() {
         description="Headquartered in Pinellas County with dedicated commercial rigs serving St. Petersburg, Clearwater, Tampa, and surrounding coastal communities."
       />
 
-      {/* Main Coverage Breakdown */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-3">
+      {/* Interactive Technical Service Area Map Component */}
+      <ServiceAreaMap />
+
+      {/* Main Regional Dispatch Directory: Continuous Editorial Territory Ledger */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[#1E2530]">
+        <div className="mb-8">
+          <div className="flex items-center gap-2">
+            <span className="size-1.5 bg-primary" />
+            <span className="font-mono text-xs uppercase tracking-[0.20em] text-primary font-bold">
+              TERRITORY DISPATCH DIRECTORY
+            </span>
+          </div>
+          <h2 className="font-display mt-2 text-2xl sm:text-3xl font-black uppercase tracking-[-0.01em] text-white">
+            MUNICIPAL CAPABILITIES &amp; FLEET SPECIFICATIONS
+          </h2>
+        </div>
+
+        <div className="border border-[#202732] bg-[#0A0D11] rounded-[2px] divide-y divide-[#202732]">
           {primaryRegions.map((region, idx) => (
             <div
               key={region.name}
-              className="relative flex flex-col justify-between border border-[#242C37] bg-[#10141A] p-6 sm:p-8 rounded-[2px]"
+              className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start hover:bg-[#0E1217] transition-colors duration-200"
             >
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
-
-              <div>
+              {/* Region Identity & Code (4 cols) */}
+              <div className="lg:col-span-4">
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-primary shrink-0" />
-                  <span className="font-mono text-[0.68rem] tracking-[0.20em] uppercase text-primary font-bold tabular-nums">
-                    ZONE 0{idx + 1}
+                  <span className="font-mono text-xs tracking-[0.20em] uppercase text-primary font-bold tabular-nums">
+                    DISPATCH ZONE 0{idx + 1}
                   </span>
                 </div>
 
-                <h2 className="font-display mt-2 text-2xl font-black uppercase tracking-[-0.01em] text-[#F4F4F2] leading-tight [text-wrap:balance]">
+                <h2 className="font-display mt-2 text-2xl sm:text-3xl font-black uppercase tracking-[-0.01em] text-[#F4F4F2] leading-tight [text-wrap:balance]">
                   {region.name}
                 </h2>
-                <p className="mt-1 font-mono text-xs font-semibold text-[#8A93A2] uppercase tracking-[0.08em] leading-normal">
+                <p className="mt-1.5 font-mono text-xs font-semibold text-[#8A93A2] uppercase tracking-[0.08em] leading-normal">
                   {region.subtitle}
                 </p>
-
-                {/* Cities Clean List */}
-                <div className="mt-6 border-t border-[#1E2530] pt-4">
-                  <p className="font-display text-xs uppercase tracking-[0.16em] text-white font-bold mb-3 leading-none">
-                    Municipalities &amp; Neighborhoods
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {region.cities.map((city) => (
-                      <span
-                        key={city}
-                        className="border border-[#202732] bg-[#0A0D11] px-2.5 py-1 text-xs text-[#C5CAD4] font-medium font-sans rounded-[2px]"
-                      >
-                        {city}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Key Dispatch Capabilities */}
-                <div className="mt-6 border-t border-[#1E2530] pt-4">
-                  <p className="font-display text-xs uppercase tracking-[0.16em] text-white font-bold mb-3 leading-none">
-                    Key Dispatch Services
-                  </p>
-                  <ul className="space-y-2">
-                    {region.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 font-sans text-xs text-[#9DA3AF] leading-relaxed">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="mt-4 flex items-center gap-2 text-xs font-mono text-white/80">
+                  <span className="size-1.5 bg-primary" />
+                  <span>REGULAR DAILY ROUTE &amp; EMERGENCY STAGING</span>
                 </div>
               </div>
 
-              <div className="mt-8 border-t border-[#1E2530] pt-5">
-                <Link
-                  href="/contact"
-                  className={cn(buttonVariants({ variant: 'default', size: 'sm' }), 'w-full')}
-                >
-                  <span>REQUEST DISPATCH IN THIS ZONE</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+              {/* Municipalities List (4 cols) */}
+              <div className="lg:col-span-4">
+                <p className="font-display text-xs uppercase tracking-[0.16em] text-white font-bold mb-3 leading-none">
+                  Municipalities &amp; Neighborhoods
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {region.cities.map((city) => (
+                    <span
+                      key={city}
+                      className="border border-[#202732] bg-[#060709] px-2.5 py-1 text-xs text-[#C5CAD4] font-medium font-sans rounded-[2px]"
+                    >
+                      {city}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Key Capabilities (4 cols) */}
+              <div className="lg:col-span-4">
+                <p className="font-display text-xs uppercase tracking-[0.16em] text-white font-bold mb-3 leading-none">
+                  Key Dispatch Services
+                </p>
+                <ul className="space-y-2">
+                  {region.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2 font-sans text-xs text-[#9DA3AF] leading-relaxed">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Unified Territory Dispatch Action Bar */}
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#202732] bg-[#0E1217] p-6 rounded-[2px]">
+          <div>
+            <p className="font-display text-sm font-bold uppercase tracking-[0.14em] text-white">
+              NEED IMMEDIATE FLEET DISPATCH IN YOUR AREA?
+            </p>
+            <p className="font-sans text-xs text-[#8A93A2] mt-0.5">
+              Rapid mobilization across all three Pinellas and Tampa Bay zones. Direct contact with owner-operators.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={siteConfig.phoneHref}
+              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+            >
+              <Phone className="h-3.5 w-3.5 text-primary" />
+              <span className="font-mono tabular-nums">{siteConfig.phone}</span>
+            </a>
+            <Link
+              href="/contact"
+              className={cn(buttonVariants({ variant: 'default', size: 'sm' }))}
+            >
+              <span>REQUEST TERRITORY QUOTE</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 

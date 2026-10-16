@@ -100,38 +100,76 @@ export function TestimonialsSection() {
           </div>
         </div>
 
-        {/* Editorial Pull-Quote Grid: Hairline Divisions, No Cards Within Cards */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#202732]">
-          {verifiedReviews.map((review) => (
-            <figure
-              key={review.name}
-              className="py-6 md:py-0 md:px-8 first:pl-0 last:pr-0 flex flex-col justify-between"
-            >
+        {/* ASYMMETRIC EDITORIAL CLIENT PROOF: Featured Pull-Quote + Field Dispatch Ledger */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          
+          {/* Featured Pull-Quote Column (7 cols): High-Impact Editorial Statement */}
+          {verifiedReviews[0] && (
+            <figure className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#202732] pb-10 lg:pb-0 lg:pr-12">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[#8A93A2] tabular-nums font-semibold">
-                    {review.dispatchId}
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="font-mono text-xs font-bold text-primary tracking-[0.22em] uppercase">
+                    FEATURED OPERATIONAL REPORT
                   </span>
-                  <span className="font-mono text-[0.68rem] text-[#707B8C] uppercase tracking-[0.12em]">
-                    {review.location}
+                  <span className="text-[#3E4756]">•</span>
+                  <span className="font-mono text-xs text-[#8A93A2] tracking-[0.12em] uppercase tabular-nums">
+                    {verifiedReviews[0].location}
                   </span>
                 </div>
 
-                <blockquote className="font-sans text-sm sm:text-[0.9375rem] leading-[1.65] text-[#EDEDEA] font-normal [text-wrap:pretty]">
-                  &ldquo;{review.quote}&rdquo;
+                <blockquote className="font-sans text-xl sm:text-2xl lg:text-[1.65rem] font-normal leading-[1.4] text-[#EDEDEA] [text-wrap:pretty]">
+                  &ldquo;{verifiedReviews[0].quote}&rdquo;
                 </blockquote>
               </div>
 
-              <figcaption className="mt-6 pt-4 border-t border-[#1C222C]">
-                <p className="font-display text-sm font-bold uppercase tracking-[0.06em] text-white">
-                  {review.name}
-                </p>
-                <p className="font-mono text-[0.72rem] text-[#8A93A2] uppercase tracking-[0.10em] mt-0.5">
-                  {review.project}
-                </p>
+              <figcaption className="mt-8 pt-6 border-t border-[#1C222C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p className="font-display text-base font-bold uppercase tracking-[0.08em] text-white">
+                    {verifiedReviews[0].name}
+                  </p>
+                  <p className="font-mono text-xs text-[#8A93A2] uppercase tracking-[0.10em] mt-0.5">
+                    {verifiedReviews[0].project}
+                  </p>
+                </div>
+
+                <div className="font-mono text-[0.6875rem] text-primary font-bold tracking-[0.16em] uppercase">
+                  VERIFIED DRIVEWAY PROTECTION DEPLOYMENT
+                </div>
               </figcaption>
             </figure>
-          ))}
+          )}
+
+          {/* Secondary Dispatch Ledger (5 cols): 2 Stacked Field Dispatches */}
+          <div className="lg:col-span-5 flex flex-col justify-between divide-y divide-[#202732]">
+            {verifiedReviews.slice(1).map((review) => (
+              <figure key={review.name} className="py-6 first:pt-0 last:pb-0 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-primary font-bold tabular-nums">
+                      {review.dispatchId}
+                    </span>
+                    <span className="font-mono text-[0.6875rem] text-[#8A93A2] uppercase tracking-[0.12em]">
+                      {review.location}
+                    </span>
+                  </div>
+
+                  <blockquote className="font-sans text-sm sm:text-[0.9375rem] leading-[1.65] text-[#D0D4DC] font-normal [text-wrap:pretty]">
+                    &ldquo;{review.quote}&rdquo;
+                  </blockquote>
+                </div>
+
+                <figcaption className="mt-4 pt-3 border-t border-[#161C24] flex items-center justify-between">
+                  <span className="font-display text-xs font-bold uppercase tracking-[0.06em] text-white">
+                    {review.name}
+                  </span>
+                  <span className="font-mono text-[0.6875rem] text-[#707B8C] uppercase tracking-[0.08em]">
+                    {review.project}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
         </div>
 
       </div>

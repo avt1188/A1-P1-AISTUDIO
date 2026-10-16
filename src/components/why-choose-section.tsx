@@ -116,11 +116,11 @@ export function WhyChooseSection() {
               When you hire A1 Services, you get dedicated owner-operators who respect your schedule, protect your driveway, and deliver transparent pricing on every dispatch.
             </p>
 
-            {/* Differentiators Grid: Clean Hairline-Separated Rhythm */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7 border-t border-[#202732] pt-8">
+            {/* Editorial Operational Ledger (Hairline Divider Flow, No Container Grid) */}
+            <div className="mt-8 divide-y divide-[#1E2530] border-t border-b border-[#202732]">
               {whyChooseItems.map((item) => (
-                <div key={item.title} className="flex flex-col">
-                  <div className="flex items-center gap-2 mb-2">
+                <div key={item.title} className="py-5 sm:py-6 first:pt-6 last:pb-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
+                  <div className="flex items-center gap-2 sm:w-1/3 shrink-0">
                     <span className="font-mono text-xs font-bold text-primary tabular-nums">
                       {item.index}.
                     </span>
@@ -128,7 +128,7 @@ export function WhyChooseSection() {
                       {item.title}
                     </h3>
                   </div>
-                  <p className="font-sans text-xs sm:text-sm leading-relaxed text-[#9DA3AF]">
+                  <p className="font-sans text-xs sm:text-sm leading-relaxed text-[#9DA3AF] sm:w-2/3">
                     {item.description}
                   </p>
                 </div>

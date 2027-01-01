@@ -1,21 +1,14 @@
-import { PageHero } from '@/src/components/page-hero';
-import { CtaBand } from '@/src/components/cta-band';
-import { GalleryGrid } from '@/src/components/gallery-grid';
+import { GalleryGrid } from '../components/gallery-grid';
+import { PageHero } from '../components/page-hero';
+import { GALLERY, PAGE_HEROES } from '../lib/content';
 
-export function GalleryPage() {
+export default function GalleryPage() {
   return (
     <>
-      <PageHero
-        eyebrow="OUR WORK"
-        title="Project Gallery"
-        description="A look at recent jobs — cleanouts, dumpster drop-offs, hauling, and equipment work. Click any photo to view it larger."
-      />
-
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <GalleryGrid />
+      <PageHero {...PAGE_HEROES.gallery} />
+      <section className="container-site pb-24 pt-10 lg:pb-30 lg:pt-16">
+        <GalleryGrid items={GALLERY} />
       </section>
-
-      <CtaBand />
     </>
   );
 }

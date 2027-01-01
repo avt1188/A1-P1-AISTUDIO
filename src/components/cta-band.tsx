@@ -1,81 +1,28 @@
-/**
- * Commercial CTA Band Component
- *
- * Implements the closing conversion banner for A1 Services:
- * - Visual Hierarchy Role: PEAK 3 (High-Impact Action Finale).
- * - Primary Notice: Commanding display headline "YOU CALL, WE HAUL. RAPID MOBILIZATION."
- * - Secondary Notice: Dominant high-contrast primary CTA button "REQUEST A FREE QUOTE" with directional arrow.
- * - Supporting Elements: Immediate direct dispatch telephone contact ("CALL 727-666-4133") and Pinellas County service reassurance.
- * - Anti-Slop & Reductions: Generous spacing (py-20 lg:py-24), clean hairline steel borders, and restrained red accent edge.
- *
- * Use Cases:
- * 1. Final conversion prompt for visitors who scrolled through services and equipment specs.
- * 2. Mobile and desktop immediate dispatch trigger.
- */
+import { Link } from 'react-router-dom';
+import { Icon } from './icons';
+import { PHONE_DISPLAY, PHONE_HREF } from '../lib/content';
 
-import { Phone, ArrowRight } from 'lucide-react';
-import { Link } from '@/src/lib/router';
-import { buttonVariants } from '@/src/components/ui/button';
-import { cn } from '@/src/lib/utils';
-import { siteConfig } from '@/src/lib/site-config';
-
-/**
- * CtaBand renders the persistent commercial conversion banner.
- *
- * @returns {JSX.Element} The rendered CTA band.
- */
+/** Closing red band on every page except Contact. */
 export function CtaBand() {
-  console.info('[CtaBand] Rendering commercial conversion banner');
-
   return (
-    <section
-      id="cta-band"
-      aria-label="Dispatch Call to Action"
-      className="relative border-y border-[#262D38] bg-[#0E1217] overflow-hidden py-20 lg:py-24"
-    >
-      {/* Precision Top Red Accent Hairline */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-[#E5181B] to-primary" />
-
-      {/* Subtle Technical Grid Lines */}
-      <div className="absolute inset-0 tech-grid-bg opacity-20 pointer-events-none" aria-hidden="true" />
-
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 text-center sm:px-6 lg:flex-row lg:justify-between lg:px-8 lg:text-left">
-        <div className="max-w-2xl">
-          <div className="mb-2.5 flex items-center justify-center gap-2 lg:justify-start">
-            <span className="size-1.5 bg-primary inline-block" />
-            <span className="font-mono text-xs uppercase tracking-[0.20em] text-primary font-bold">
-              COMMERCIAL FLEET DISPATCH • PINELLAS COUNTY
-            </span>
-          </div>
-
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.015em] uppercase text-white leading-[0.94] [text-wrap:balance]">
-            <span>{siteConfig.tagline}.</span>
-            <span className="block text-[#C5CAD4] mt-1 sm:mt-1.5">RAPID MOBILIZATION.</span>
-          </h2>
-
-          <p className="mt-4 sm:mt-5 text-base sm:text-lg text-[#9DA3AF] max-w-xl leading-relaxed">
-            Heavy-duty dump trailer delivery, complete property cleanouts, and skid steer site work. Upfront quotes, verified payload ratings, and direct dispatch across Tampa Bay.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-3.5 sm:flex-row shrink-0 w-full sm:w-auto">
-          <Link
-            id="cta-band-request-quote"
-            href="/contact"
-            className={cn(buttonVariants({ variant: 'default', size: 'lg' }), 'gap-2 px-8 h-13 w-full sm:w-auto text-sm tracking-[0.16em] font-extrabold')}
-          >
-            <span>REQUEST A FREE QUOTE</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-
-          <a
-            id="cta-band-phone"
-            href={siteConfig.phoneHref}
-            className={cn(buttonVariants({ variant: 'secondary', size: 'lg' }), 'gap-2.5 px-7 h-13 w-full sm:w-auto text-sm tracking-[0.12em]')}
-          >
-            <Phone className="h-4 w-4 text-primary" />
-            <span className="font-mono tabular-nums font-bold">CALL {siteConfig.phone}</span>
+    <section className="bg-a1red">
+      <div className="container-site flex flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:py-26">
+        <h2 className="m-0 font-headline text-[clamp(3.5rem,17vw,8rem)] font-normal leading-[0.82] text-white lg:text-[clamp(3.5rem,9vw,8rem)]">
+          You call.
+          <span className="block text-carbon">We haul.</span>
+        </h2>
+        <div className="flex flex-col items-start gap-4">
+          <a href={PHONE_HREF} className="inline-flex items-center gap-4 font-mono text-[clamp(1.6rem,7.5vw,2.6rem)] font-bold text-white lg:text-[clamp(1.6rem,3.2vw,2.6rem)]">
+            <Icon name="phone" size="service" />
+            {PHONE_DISPLAY}
           </a>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2.5 whitespace-nowrap border-b-2 border-carbon pb-1.5 font-display text-[15px] font-bold tracking-[0.12em] text-carbon"
+          >
+            OR REQUEST A FREE QUOTE
+            <Icon name="arrow" />
+          </Link>
         </div>
       </div>
     </section>

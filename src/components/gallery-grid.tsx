@@ -1,114 +1,87 @@
-import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { gallery } from '@/src/lib/content';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Icon } from './icons';
+import { Photo } from './ui';
 
-export function GalleryGrid() {
-  const [active, setActive] = useState<number | null>(null);
+interface Item {
+  src: string;
+  alt: string;
+}
 
-  const prev = () => {
-    if (active === null) return;
-    setActive((active - 1 + gallery.length) % gallery.length);
-  };
-
-  const next = () => {
-    if (active === null) return;
-    setActive((active + 1) % gallery.length);
-  };
-
-  const close = () => setActive(null);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (active === null) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') prev();
-      if (e.key === 'ArrowRight') next();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [active]);
+export function GalleryGrid({ items }: { items: Item[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + items.length) % items.length)), [items.length]);
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-        {gallery.map((item, idx) => (
+      <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+        {items.map((g, i) => (
           <button
-            key={idx}
+            key={i}
             type="button"
-            onClick={() => setActive(idx)}
-            className="group relative aspect-[4/3] w-full overflow-hidden rounded-none border border-[#2A2A2A] bg-[#111111] text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-primary cursor-pointer transition-colors duration-200 hover:border-primary"
+            onClick={() => setOpen(i)}
+            className={'flex cursor-pointer flex-col gap-3 border-0 bg-transparent p-0 text-left ' + (i === 0 ? 'sm:col-span-2 lg:row-span-2' : '')}
           >
-            <img
-              src={item.src || '/placeholder.svg'}
-              alt={item.alt}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 cinematic-img"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end p-4">
-              <span className="font-display text-xs tracking-[0.14em] uppercase font-bold text-[#F3F3F0]">
-                {item.alt}
-              </span>
-            </div>
-            {/* Top red accent line on hover */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 transition-transform duration-300 origin-left group-hover:scale-x-100" />
+            <Photo src={g.src} alt={g.alt} className={'aspect-[4/3] min-h-0 ' + (i === 0 ? 'lg:aspect-auto lg:flex-1' : '')} />
+            <span className="text-[13px] text-dim">{g.alt}</span>
           </button>
         ))}
       </div>
-
-      {active !== null && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#080808]/95 backdrop-blur-md p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image viewer"
-          onClick={close}
-        >
-          <button
-            type="button"
-            onClick={close}
-            className="absolute right-6 top-6 inline-flex size-11 items-center justify-center border border-[#2A2A2A] bg-[#111111] text-[#F3F3F0] hover:border-primary hover:text-primary cursor-pointer rounded-none"
-            aria-label="Close"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              prev();
-            }}
-            className="absolute left-6 inline-flex size-11 items-center justify-center border border-[#2A2A2A] bg-[#111111] text-[#F3F3F0] hover:border-primary hover:text-primary cursor-pointer rounded-none"
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          <div
-            className="relative flex h-[75vh] w-full max-w-5xl items-center justify-center border border-[#2A2A2A] bg-[#050505] p-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={gallery[active].src || '/placeholder.svg'}
-              alt={gallery[active].alt}
-              className="max-h-full max-w-full object-contain"
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              next();
-            }}
-            className="absolute right-6 bottom-6 inline-flex size-11 items-center justify-center border border-[#2A2A2A] bg-[#111111] text-[#F3F3F0] hover:border-primary hover:text-primary md:bottom-auto cursor-pointer rounded-none"
-            aria-label="Next image"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-        </div>
-      )}
+      {open !== null && <Lightbox item={items[open]} onClose={() => setOpen(null)} onStep={step} />}
     </>
+  );
+}
+
+function Lightbox({ item, onClose, onStep }: { item: Item; onClose: () => void; onStep: (d: number) => void }) {
+  const touchX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onStep(-1);
+      if (e.key === 'ArrowRight') onStep(1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose, onStep]);
+
+  const navBtn = 'absolute flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-0 bg-transparent p-3 text-offwhite';
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.alt}
+      onClick={onClose}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        touchX.current = null;
+        if (Math.abs(dx) > 50) onStep(dx < 0 ? 1 : -1);
+      }}
+      className="fixed inset-0 z-60 flex items-center justify-center bg-[rgba(7,8,9,0.97)] px-4 py-16"
+    >
+      <button type="button" onClick={onClose} className={navBtn + ' right-4 top-4 gap-2.5 font-display text-[15px] font-bold tracking-[0.14em] lg:right-6 lg:top-5'}>
+        CLOSE
+        <Icon name="close" />
+      </button>
+      <img
+        src={item.src}
+        alt={item.alt}
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-full max-w-[min(1100px,100%)] object-contain"
+      />
+      <button type="button" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); onStep(-1); }} className={navBtn + ' bottom-4 left-4 lg:bottom-auto'}>
+        <Icon name="arrowL" size="service" />
+      </button>
+      <button type="button" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); onStep(1); }} className={navBtn + ' bottom-4 right-4 lg:bottom-auto'}>
+        <Icon name="arrow" size="service" />
+      </button>
+    </div>
   );
 }

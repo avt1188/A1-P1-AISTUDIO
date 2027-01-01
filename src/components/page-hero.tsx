@@ -1,64 +1,32 @@
-/**
- * Page Hero Banner Component
- *
- * Secondary page header for internal routes:
- * - Breadcrumb navigation
- * - Industrial technical eyebrow with red tick mark
- * - Heavy industrial condensed title with measure constraint
- * - Subtle tech grid background with left red hairline indicator
- */
+import { Link } from 'react-router-dom';
 
-import { Link } from '@/src/lib/router';
+interface Crumb {
+  label: string;
+  to: string;
+}
 
-/**
- * PageHero renders the top banner for sub-pages.
- *
- * @param {{ eyebrow?: string; title: string; description?: string }} props
- * @returns {JSX.Element} The rendered sub-page hero.
- */
-export function PageHero({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-}) {
+/** Title band for every page except Home. */
+export function PageHero({ title, desc, crumbs = [] }: { title: string; desc: string; crumbs?: Crumb[] }) {
   return (
-    <section className="relative border-b border-[#242C37] bg-[#070809] overflow-hidden">
-      {/* Subtle industrial grid lines */}
-      <div className="absolute inset-0 tech-grid-bg opacity-30 pointer-events-none" aria-hidden="true" />
-      {/* Left red accent hairline */}
-      <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary" />
-
-      <div className="relative mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-22">
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs font-mono tracking-[0.12em] uppercase text-[#8A93A2]">
-          <Link href="/" className="hover:text-primary transition-colors">
-            Home
-          </Link>
-          <span className="text-[#363F4E]">/</span>
-          <span className="text-white">{title}</span>
-        </nav>
-
-        {eyebrow && (
-          <div className="mb-3 flex items-center gap-2">
-            <span className="h-1.5 w-1.5 bg-primary inline-block" />
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-primary font-bold">
-              {eyebrow}
+    <section className="bg-carbon">
+      <div className="container-site pb-12 pt-28 lg:pb-16 lg:pt-38">
+        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2.5 font-mono text-xs tracking-[0.08em] text-faint lg:mb-7">
+          <Link to="/" className="hover:text-white">Home</Link>
+          <span aria-hidden="true">/</span>
+          {crumbs.map((c) => (
+            <span key={c.to} className="contents">
+              <Link to={c.to} className="hover:text-white">{c.label}</Link>
+              <span aria-hidden="true">/</span>
             </span>
-          </div>
-        )}
-
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.015em] text-[#F4F4F2] max-w-4xl leading-[0.94] [text-wrap:balance]">
-          {title}
-        </h1>
-
-        {description && (
-          <p className="mt-4 sm:mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#9DA3AF] [text-wrap:pretty]">
-            {description}
-          </p>
-        )}
+          ))}
+          <span className="line-clamp-1 text-fog" aria-current="page">{title}</span>
+        </nav>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:gap-16">
+          <h1 className="m-0 font-display text-[clamp(2.5rem,11vw,5.5rem)] font-black uppercase leading-[0.9] tracking-[-0.02em] text-balance text-offwhite lg:flex-[7_1_0] lg:text-[clamp(2.75rem,6.5vw,5.5rem)]">
+            {title}
+          </h1>
+          <p className="m-0 text-base leading-relaxed text-pretty text-muted sm:text-[17px] lg:flex-[4_1_0]">{desc}</p>
+        </div>
       </div>
     </section>
   );
